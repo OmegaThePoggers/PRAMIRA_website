@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pramira - Search</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <style>
+      .navbar {
+        width: 100%;
+        background-color: black;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 60px;
+        box-sizing: border-box;
+      }
+
+      .navbar .logo {
+        font-size: 1.8rem;
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: lighter;
+        letter-spacing: 6px;
+        color: rgb(138, 206, 0);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .navbar ul {
+        list-style: none;
+        display: flex;
+        gap: 40px;
+        margin: 0;
+        padding: 0;
+      }
+
+      .navbar ul li a {
+        color: white;
+        text-decoration: none;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 1rem;
+        transition: color 0.3s ease;
+      }
+
+      .navbar ul li a:hover {
+        color: rgb(138, 206, 0);
+      }
+
+      main {
+        margin-top: 90px;
+      }
+    </style>
+  </head>
+
+  <body class="bg-black text-white">
+    <!-- ✅ Navbar -->
+    <nav class="navbar">
+      <a href="home.html" class="logo">PRAMIRA</a>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="new-arrivals.html">New Arrivals</a></li>
+        <li><a href="male.html">Male</a></li>
+        <li><a href="female.html">Female</a></li>
+        <li><a href="favourites.html">Favourites</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="signin.html">Sign In</a></li>
+      </ul>
+      <div class="flex items-center">
+        <input type="text" id="search-input" placeholder="Search..." class="bg-gray-800 text-white px-4 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-lime-500">
+        <button id="search-button" class="text-white ml-2"><i data-feather="search"></i></button>
+      </div>
+    </nav>
+
+    <!-- ✅ Page Title -->
+    <main class="container mx-auto px-4 py-8">
+      <div class="flex items-center justify-between mb-8">
+        <h1 class="text-3xl font-light">Search Results</h1>
+      </div>
+
+      <!-- ✅ Product Grid -->
+      <div
+        class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8"
+        id="search-results"
+      ></div>
+    </main>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+    <script>
+      feather.replace();
+
+      document.getElementById("search-button").addEventListener("click", () => {
+        const query = document.getElementById("search-input").value;
+        window.location.href = `search.html?q=${query}`;
+      });
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const query = urlParams.get("q");
+
+      if (query) {
+        renderSearchResults(query);
+      }
+    </script>
+  </body>
+</html>

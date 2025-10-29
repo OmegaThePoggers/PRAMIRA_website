@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pramira - Men's Collection</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <style>
+      .navbar {
+        width: 100%;
+        background-color: black;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 60px;
+        box-sizing: border-box;
+      }
+
+      .navbar .logo {
+        font-size: 1.8rem;
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: lighter;
+        letter-spacing: 6px;
+        color: rgb(138, 206, 0);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .navbar ul {
+        list-style: none;
+        display: flex;
+        gap: 40px;
+        margin: 0;
+        padding: 0;
+      }
+
+      .navbar ul li a {
+        color: white;
+        text-decoration: none;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 1rem;
+        transition: color 0.3s ease;
+      }
+
+      .navbar ul li a:hover {
+        color: rgb(138, 206, 0);
+      }
+
+      main {
+        margin-top: 90px;
+      }
+    </style>
+  </head>
+
+  <body class="bg-black text-white">
+    <script src="nav.js"></script>
+
+    <main class="container mx-auto px-4 py-8">
+      <div class="flex items-center justify-between mb-8">
+        <h1 class="text-3xl font-light">Men's Collection</h1>
+        <div class="flex items-center">
+          <span class="mr-2">Filter:</span>
+          <select
+            class="bg-white text-black border border-gray-300 rounded px-3 py-1"
+          >
+            <option>All</option>
+            <option>T-Shirts</option>
+            <option>Shirts</option>
+            <option>Jeans</option>
+            <option>Hoodies</option>
+            <option>Accessories</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+        <a
+          href="male-tshirts.html"
+          class="subcategory-card bg-white text-black rounded-lg p-4 shadow-md hover:shadow-xl transition-all text-center"
+        >
+          <div class="mb-3">
+            <div
+              class="aspect-square bg-gray-100 rounded-md overflow-hidden mx-auto"
+            >
+              <img
+                src="https://image.hm.com/assets/hm/77/39/773918caaac41a42922ee753bf2eb3a6712abba4.jpg?imwidth=1260"
+                alt="T-Shirts"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+          <h3 class="font-light">T-Shirts</h3>
+        </a>
+
+        <a
+          href="male-shirts.html"
+          class="subcategory-card bg-white text-black rounded-lg p-4 shadow-md hover:shadow-xl transition-all text-center"
+        >
+          <div class="mb-3">
+            <div
+              class="aspect-square bg-gray-100 rounded-md overflow-hidden mx-auto"
+            >
+              <img
+                src="https://image.hm.com/assets/hm/95/42/9542d65acfcb4b7145fd2115f43839272b10965c.jpg?imwidth=1260"
+                alt="Shirts"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+          <h3 class="font-light">Shirts</h3>
+        </a>
+
+        <a
+          href="male-jeans.html"
+          class="subcategory-card bg-white text-black rounded-lg p-4 shadow-md hover:shadow-xl transition-all text-center"
+        >
+          <div class="mb-3">
+            <div
+              class="aspect-square bg-gray-100 rounded-md overflow-hidden mx-auto"
+            >
+              <img
+                src="https://image.hm.com/assets/hm/39/f5/39f50424ff1a64c55510f22f1426d3a3b684c93f.jpg?imwidth=1260"
+                alt="Jeans"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+          <h3 class="font-light">Jeans</h3>
+        </a>
+
+        <a
+          href="male-hoodies.html"
+          class="subcategory-card bg-white text-black rounded-lg p-4 shadow-md hover:shadow-xl transition-all text-center"
+        >
+          <div class="mb-3">
+            <div
+              class="aspect-square bg-gray-100 rounded-md overflow-hidden mx-auto"
+            >
+              <img
+                src="https://image.hm.com/assets/hm/13/34/1334bb05a7c4714ad7ac040b9dd2249c11360197.jpg?imwidth=1260"
+                alt="Hoodies"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+          <h3 class="font-light">Hoodies</h3>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+    </main>
+
+    <custom-footer></custom-footer>
+
+    <script src="components/footer.js"></script>
+    <script src="script.js"></script>
+    <script>
+      feather.replace();
+
+      const maleProducts = [
+        {
+          id: 101,
+          name: "Classic White Tee",
+          price: 1499,
+          category: "T-Shirts",
+          image:
+            "https://image.hm.com/assets/hm/d0/ec/d0ec56b1ee41d0f8a80ef50784e345230635f037.jpg?imwidth=396",
+        },
+        {
+          id: 102,
+          name: "Slim Fit Jeans",
+          price: 2999,
+          category: "Jeans",
+          image:
+            "https://image.hm.com/assets/hm/53/10/5310d686353fbe506daa22e1582e58ab9379a523.jpg?imwidth=396",
+        },
+        {
+          id: 103,
+          name: "Casual Button Down",
+          price: 1799,
+          category: "Shirts",
+          image:
+            "https://image.hm.com/assets/hm/d5/a8/d5a82c30b84ec8a4735325c0b13cb4cd18d886ac.jpg?imwidth=396",
+        },
+        {
+          id: 104,
+          name: "Cotton Hoodie",
+          price: 2499,
+          category: "Hoodies",
+          image:
+            "https://image.hm.com/assets/hm/ae/da/aeda89cd58debfbbb62136c13229994b37355669.jpg?imwidth=396",
+        },
+        {
+          id: 105,
+          name: "Graphic Print Tee",
+          price: 1299,
+          category: "T-Shirts",
+          image:
+            "https://image.hm.com/assets/hm/a9/b9/a9b92f09c41ba6930f27c5f18a9ea3b015ac65de.jpg?imwidth=3965",
+        },
+        {
+          id: 106,
+          name: "Denim Jacket",
+          price: 3499,
+          category: "Jackets",
+          image:
+            "https://image.hm.com/assets/hm/7a/81/7a812399b1b8caa5e3c93b04d969cccb26b6f053.jpg?imwidth=396",
+        },
+        {
+          id: 107,
+          name: "Cargo Pants",
+          price: 1999,
+          category: "Pants",
+          image:
+            "https://image.hm.com/assets/hm/b1/20/b12032614ab1045387427949fa4a46be492c4e48.jpg?imwidth=3967",
+        },
+        {
+          id: 108,
+          name: "Polo Shirt",
+          price: 1599,
+          category: "Shirts",
+          image:
+            "https://image.hm.com/assets/hm/fe/af/feaf4fc0890fdc007be272fb54a13b35db1d63a5.jpg?imwidth=396",
+        },
+      ];
+      localStorage.setItem("allProducts", JSON.stringify(maleProducts));
+
+      const productsContainer = document.querySelector(
+        ".grid.grid-cols-2.md\\:grid-cols-4.gap-4"
+      );
+
+      maleProducts.forEach((product) => {
+        const productCard = document.createElement("div");
+        productCard.className =
+          "product-card bg-white text-black rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all";
+        productCard.innerHTML = `
+          <a href="product-detail.html?id=${product.id}">
+            <div class="p-4">
+              <div class="aspect-square bg-gray-100 mb-3 rounded-md overflow-hidden">
+                <img src="${product.image}" alt="${
+          product.name
+        }" class="w-full h-full object-cover hover:scale-105 transition-transform">
+              </div>
+              <h3 class="font-light text-lg mb-1">${product.name}</h3>
+              <div class="flex justify-between items-center">
+                <span class="text-black">Rs. ${product.price.toLocaleString()}</span>
+                <button class="text-lime-600 hover:text-lime-800" onclick="event.preventDefault(); addToCart(${
+                  product.id
+                })">
+                  <i data-feather="shopping-bag"></i>
+                </button>
+              </div>
+            </div>
+          </a>
+        `;
+        productsContainer.appendChild(productCard);
+      });
+
+      feather.replace();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pramira - Women's Collection</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <style>
+      .navbar {
+        width: 100%;
+        background-color: black;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 60px;
+        box-sizing: border-box;
+      }
+
+      .navbar .logo {
+        font-size: 1.8rem;
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: lighter;
+        letter-spacing: 6px;
+        color: rgb(138, 206, 0);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .navbar ul {
+        list-style: none;
+        display: flex;
+        gap: 40px;
+        margin: 0;
+        padding: 0;
+      }
+
+      .navbar ul li a {
+        color: white;
+        text-decoration: none;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 1rem;
+        transition: color 0.3s ease;
+      }
+
+      .navbar ul li a:hover {
+        color: rgb(138, 206, 0);
+      }
+
+      main {
+        margin-top: 90px;
+      }
+    </style>
+  </head>
+
+  <body class="bg-black text-white">
+    <script src="nav.js"></script>
+
+    <main class="container mx-auto px-4 py-8">
+      <div class="flex items-center justify-between mb-8">
+        <h1 class="text-3xl font-light">Women's Collection</h1>
+        <div class="flex items-center">
+          <span class="mr-2">Filter:</span>
+          <select
+            class="bg-white text-black border border-gray-300 rounded px-3 py-1"
+          >
+            <option>All</option>
+            <option>Tops</option>
+            <option>Dresses</option>
+            <option>Jeans</option>
+            <option>Skirts</option>
+            <option>Accessories</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+        <a
+          href="female-tops.html"
+          class="subcategory-card bg-white text-black rounded-lg p-4 shadow-md hover:shadow-xl transition-all text-center"
+        >
+          <div class="mb-3">
+            <div
+              class="aspect-square bg-gray-100 rounded-md overflow-hidden mx-auto"
+            >
+              <img
+                src="https://image.hm.com/assets/hm/5d/ea/5deaa0a553f65af5233cf4d73f50a141f97a9078.jpg?imwidth=564"
+                alt="Tops"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+          <h3 class="font-light">Tops</h3>
+        </a>
+
+        <a
+          href="female-dresses.html"
+          class="subcategory-card bg-white text-black rounded-lg p-4 shadow-md hover:shadow-xl transition-all text-center"
+        >
+          <div class="mb-3">
+            <div
+              class="aspect-square bg-gray-100 rounded-md overflow-hidden mx-auto"
+            >
+              <img
+                src="https://image.hm.com/assets/hm/02/6c/026ce38135b09ae247653399b1f4e997e1f8bb07.jpg?imwidth=657"
+                alt="Dresses"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+          <h3 class="font-light">Dresses</h3>
+        </a>
+
+        <a
+          href="female-jeans.html"
+          class="subcategory-card bg-white text-black rounded-lg p-4 shadow-md hover:shadow-xl transition-all text-center"
+        >
+          <div class="mb-3">
+            <div
+              class="aspect-square bg-gray-100 rounded-md overflow-hidden mx-auto"
+            >
+              <img
+                src="https://image.hm.com/assets/hm/88/ff/88ffcd3655a36bcd6d3bf65d49c953e25fd3a91e.jpg?imwidth=657"
+                alt="Jeans"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+          <h3 class="font-light">Jeans</h3>
+        </a>
+
+        <a
+          href="female-skirts.html"
+          class="subcategory-card bg-white text-black rounded-lg p-4 shadow-md hover:shadow-xl transition-all text-center"
+        >
+          <div class="mb-3">
+            <div
+              class="aspect-square bg-gray-100 rounded-md overflow-hidden mx-auto"
+            >
+              <img
+                src="https://image.hm.com/assets/hm/fa/3a/fa3a2740b9025e8553855a1cd097211025c97e4b.jpg?imwidth=657"
+                alt="Skirts"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+          <h3 class="font-light">Skirts</h3>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+    </main>
+
+    <custom-footer></custom-footer>
+
+    <script src="components/footer.js"></script>
+    <script src="script.js"></script>
+    <script>
+      feather.replace();
+
+      const femaleProducts = [
+        {
+          id: 201,
+          name: "Floral Summer Dress",
+          price: 2499,
+          category: "Dresses",
+          image:
+            "https://image.hm.com/assets/hm/c4/71/c471103d990911df2dc899171a3253fa2fee65cb.jpg?imwidth=657",
+        },
+        {
+          id: 202,
+          name: "High Waist Jeans",
+          price: 2799,
+          category: "Jeans",
+          image:
+            "https://image.hm.com/assets/hm/1c/2f/1c2fee74fa1554774ab00df8368ed77d83b28046.jpg?imwidth=657",
+        },
+        {
+          id: 203,
+          name: "Casual Blouse",
+          price: 1599,
+          category: "Tops",
+          image:
+            "https://image.hm.com/assets/hm/a1/dd/a1dd42ee8b1b55f6cdd627d80cd86bf058f9a979.jpg?imwidth=657",
+        },
+        {
+          id: 204,
+          name: "Midi Skirt",
+          price: 1899,
+          category: "Skirts",
+          image:
+            "https://image.hm.com/assets/hm/88/b6/88b686059e5bbbe2c47f1710c71670507b331aba.jpg?imwidth=657",
+        },
+        {
+          id: 205,
+          name: "Crop Top",
+          price: 1199,
+          category: "Tops",
+          image:
+            "https://image.hm.com/assets/hm/1b/15/1b1509cd1c68d780a2e39ee1d12397e052b53a78.jpg?imwidth=657",
+        },
+        {
+          id: 206,
+          name: "Denim Jacket",
+          price: 3299,
+          category: "Jackets",
+          image:
+            "https://image.hm.com/assets/hm/12/94/1294c807ec69b19f5c90b6ca062470b81c0485e8.jpg?imwidth=657",
+        },
+        {
+          id: 207,
+          name: "A-line Dress",
+          price: 2699,
+          category: "Dresses",
+          image:
+            "https://image.hm.com/assets/hm/01/69/0169b6c06566b52da9b87a82e5bb0e01f85c8700.jpg?imwidth=657",
+        },
+        {
+          id: 208,
+          name: "Pleated Skirt",
+          price: 1799,
+          category: "Skirts",
+          image:
+            "https://image.hm.com/assets/hm/fa/e6/fae6f554eabab877b9ebdbc8defad99032a6eabc.jpg?imwidth=657",
+        },
+      ];
+      localStorage.setItem("allProducts", JSON.stringify(femaleProducts));
+
+      // Render products
+      const productsContainer = document.querySelector(
+        ".grid.grid-cols-2.md\\:grid-cols-4.gap-4"
+      );
+
+      femaleProducts.forEach((product) => {
+        const productCard = document.createElement("div");
+        productCard.className =
+          "product-card bg-white text-black rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all";
+        productCard.innerHTML = `
+          <a href="product-detail.html?id=${product.id}">
+            <div class="p-4">
+              <div class="aspect-square bg-gray-100 mb-3 rounded-md overflow-hidden">
+                <img src="${product.image}" alt="${
+          product.name
+        }" class="w-full h-full object-cover hover:scale-105 transition-transform">
+              </div>
+              <h3 class="font-light text-lg mb-1">${product.name}</h3>
+              <div class="flex justify-between items-center">
+                <span class="text-black">Rs. ${product.price.toLocaleString()}</span>
+                <button class="text-lime-600 hover:text-lime-800" onclick="event.preventDefault(); addToCart(${
+                  product.id
+                })">
+                  <i data-feather="shopping-bag"></i>
+                </button>
+              </div>
+            </div>
+          </a>
+        `;
+        productsContainer.appendChild(productCard);
+      });
+
+      feather.replace();
+    </script>
+  </body>
+</html>

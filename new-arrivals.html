@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pramira - New Arrivals</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <style>
+      .navbar {
+        width: 100%;
+        background-color: black;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 60px;
+        box-sizing: border-box;
+      }
+
+      .navbar .logo {
+        font-size: 1.8rem;
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: lighter;
+        letter-spacing: 6px;
+        color: rgb(138, 206, 0);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .navbar ul {
+        list-style: none;
+        display: flex;
+        gap: 40px;
+        margin: 0;
+        padding: 0;
+      }
+
+      .navbar ul li a {
+        color: white;
+        text-decoration: none;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 1rem;
+        transition: color 0.3s ease;
+      }
+
+      .navbar ul li a:hover {
+        color: rgb(138, 206, 0);
+      }
+
+      main {
+        margin-top: 90px;
+      }
+    </style>
+  </head>
+
+  <body class="bg-black text-white">
+    <!-- ✅ Navbar -->
+    <div id="navbar-container"></div>
+
+    <!-- ✅ Page Title -->
+    <main class="container mx-auto px-4 py-8">
+      <div class="flex items-center justify-between mb-8">
+        <h1 class="text-3xl font-light">New Arrivals</h1>
+      </div>
+
+      <!-- ✅ Product Grid -->
+      <div
+        class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8"
+        id="newArrivalProducts"
+      ></div>
+    </main>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+    <script src="nav.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script>
+      feather.replace();
+
+      const container = document.getElementById("newArrivalProducts");
+      allProducts.forEach((product) => {
+        const card = document.createElement("div");
+        card.className =
+          "product-card bg-white text-black rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all";
+        card.innerHTML = `
+          <a href="product-detail.html?id=${product.id}">
+            <div class="p-4">
+              <div class="aspect-square bg-gray-100 mb-3 rounded-md overflow-hidden">
+                <img src="${product.image}" alt="${
+          product.name
+        }" class="w-full h-full object-cover hover:scale-105 transition-transform">
+              </div>
+              <h3 class="font-light text-lg mb-1">${product.name}</h3>
+              <div class="flex justify-between items-center">
+                <span class="text-black">Rs. ${product.price.toLocaleString()}</span>
+                <button class="text-lime-600 hover:text-lime-800" onclick="event.preventDefault(); addToCart(${
+                  product.id
+                })">
+                  <i data-feather="shopping-bag"></i>
+                </button>
+              </div>
+            </div>
+          </a>
+        `;
+        container.appendChild(card);
+      });
+
+      feather.replace();
+    </script>
+  </body>
+</html>

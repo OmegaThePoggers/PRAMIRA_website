@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pramira - Product Detail</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <style>
+      .navbar {
+        width: 100%;
+        background-color: black;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 60px;
+        box-sizing: border-box;
+      }
+
+      .navbar .logo {
+        font-size: 1.8rem;
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: lighter;
+        letter-spacing: 6px;
+        color: rgb(138, 206, 0);
+        text-decoration: none;
+      }
+
+      .navbar ul {
+        list-style: none;
+        display: flex;
+        gap: 40px;
+        margin: 0;
+        padding: 0;
+      }
+
+      .navbar ul li a {
+        color: white;
+        text-decoration: none;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 1rem;
+        transition: color 0.3s ease;
+      }
+
+      .navbar ul li a:hover {
+        color: rgb(138, 206, 0);
+      }
+
+      .btn {
+        background-color: rgb(138, 206, 0);
+        color: black;
+        padding: 10px 24px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .btn:hover {
+        background-color: white;
+        color: rgb(138, 206, 0);
+      }
+
+      main {
+        margin-top: 100px;
+      }
+    </style>
+  </head>
+
+  <body class="bg-black text-white">
+    <nav class="navbar">
+      <a href="home.html" class="logo">PRAMIRA</a>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="search.html">Search</a></li>
+        <li><a href="favourites.html">Favourites</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="signin.html">Sign In</a></li>
+      </ul>
+    </nav>
+
+    <main class="container mx-auto px-4 py-12">
+      <div
+        id="product-detail-container"
+        class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center"
+      ></div>
+
+      <div class="mt-16">
+        <h2 class="text-3xl font-light text-white mb-8 text-center">Similar Products</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8" id="similar-products"></div>
+      </div>
+    </main>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        feather.replace();
+        renderProductDetail();
+      });
+    </script>
+  </body>
+</html>

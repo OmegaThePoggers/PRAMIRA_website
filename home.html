@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pramira - Home</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <style>
+      .navbar {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 60px;
+        background-color: black;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: white;
+        text-decoration: none;
+        letter-spacing: 4px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 40px;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: white;
+        font-size: 1rem;
+        transition: color 0.3s ease;
+      }
+
+      .nav-links a:hover {
+        color: rgb(138, 206, 0);
+      }
+    </style>
+  </head>
+
+  <body class="bg-black">
+    <div id="navbar-container"></div>
+
+    <section
+      class="relative h-screen flex items-center justify-center text-center text-white overflow-hidden"
+    >
+      <video
+        autoplay
+        muted
+        loop
+        class="absolute w-full h-full object-cover opacity-90"
+      >
+        <source
+          src="https://static.videezy.com/system/resources/previews/000/041/667/original/4K_089.mp4"
+          type="video/mp4"
+        />
+      </video>
+
+      <div class="relative z-10 px-4 mt-20">
+        <h1 class="text-4xl md:text-6xl font-light tracking-wider mb-6">
+          PRAMIRA
+        </h1>
+        <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">
+          Sustainable fashion for the modern world
+        </p>
+        <a
+          href="male.html"
+          class="inline-block px-8 py-3 bg-lime-500 text-white rounded-full hover:bg-lime-600 transition-colors"
+          >Shop Now</a
+        >
+      </div>
+    </section>
+
+    <section class="py-16 container mx-auto px-4">
+      <h2 class="text-3xl font-light text-white mb-12 text-center">
+        Featured Collections
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <a
+          href="male.html"
+          class="relative group overflow-hidden rounded-lg h-96"
+        >
+          <img
+            src="http://static.photos/fashion/1200x630/20"
+            alt="Men's Collection"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <div
+            class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center"
+          >
+            <div class="text-center">
+              <h3 class="text-3xl text-white font-light mb-2">
+                Men's Collection
+              </h3>
+              <span class="text-white border-b border-white pb-1"
+                >Shop Now</span
+              >
+            </div>
+          </div>
+        </a>
+
+        <a
+          href="female.html"
+          class="relative group overflow-hidden rounded-lg h-96"
+        >
+          <img
+            src="http://static.photos/fashion/1200x630/21"
+            alt="Women's Collection"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <div
+            class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center"
+          >
+            <div class="text-center">
+              <h3 class="text-3xl text-white font-light mb-2">
+                Women's Collection
+              </h3>
+              <span class="text-white border-b border-white pb-1"
+                >Shop Now</span
+              >
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="py-16 bg-gray-900">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-light text-white mb-12 text-center">
+          New Arrivals
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div
+            class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all"
+          >
+            <a href="product-detail.html?id=301">
+              <div class="p-4">
+                <div
+                  class="aspect-square bg-gray-100 mb-3 rounded-md overflow-hidden"
+                >
+                  <img
+                    src="http://static.photos/fashion/640x360/301"
+                    alt="New Arrival 1"
+                    class="w-full h-full object-cover hover:scale-105 transition-transform"
+                  />
+                </div>
+                <h3 class="font-light text-lg mb-1">Linen Shirt</h3>
+                <div class="flex justify-between items-center">
+                  <span class="text-black">Rs. 1,899</span>
+                  <button
+                    class="text-lime-600 hover:text-lime-800"
+                    onclick="event.preventDefault(); addToCart(301)"
+                  >
+                    <i data-feather="shopping-bag"></i>
+                  </button>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="text-center mt-12">
+          <a
+            href="new-arrivals.html"
+            class="inline-block px-6 py-2 border border-white text-white rounded-full hover:bg-white hover:text-black transition-colors"
+            >View All New Arrivals</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <script src="nav.js"></script>
+    <script>
+      feather.replace();
+    </script>
+  </body>
+</html>

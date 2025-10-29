@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PRAMIRA</title>
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background-color: rgb(138, 206, 0);
+        transition: background-color 0.6s ease;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      .navbar {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 60px;
+        background-color: black;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: white;
+        text-decoration: none;
+        letter-spacing: 4px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 40px;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: white;
+        font-size: 1rem;
+        transition: color 0.3s ease;
+      }
+
+      .nav-links a:hover {
+        color: rgb(138, 206, 0);
+      }
+
+      .text {
+        font-size: 4rem;
+        font-weight: lighter;
+        letter-spacing: 12px;
+        color: black;
+        cursor: pointer;
+        text-decoration: none;
+        transition: color 0.6s ease, transform 0.3s ease;
+        margin-top: 100px;
+      }
+
+      .text:hover {
+        color: rgb(138, 206, 0);
+        transform: scale(1.05);
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="home.html" class="logo">PRAMIRA</a>
+      <div class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="search.html">Search</a>
+        <a href="favourites.html">Favourites</a>
+        <a href="cart.html">Cart</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="signin.html">Sign In</a>
+      </div>
+    </nav>
+
+    <a href="home.html" class="text">PRAMIRA</a>
+
+    <script>
+      const text = document.querySelector(".text");
+
+      text.addEventListener("mouseenter", () => {
+        document.body.style.backgroundColor = "black";
+      });
+
+      text.addEventListener("mouseleave", () => {
+        document.body.style.backgroundColor = "rgb(138, 206, 0)";
+      });
+    </script>
+  </body>
+</html>

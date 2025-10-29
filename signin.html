@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pramira - Sign In / Sign Up</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <style>
+      body {
+        background-color: black;
+        color: white;
+      }
+
+      .btn-primary {
+        background-color: rgb(138, 206, 0);
+        color: black;
+        padding: 10px 24px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        width: 100%;
+      }
+
+      .btn-primary:hover {
+        background-color: white;
+        color: rgb(138, 206, 0);
+      }
+
+      input {
+        background-color: #111;
+        border: 1px solid #333;
+        color: white;
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        outline: none;
+      }
+
+      input:focus {
+        border-color: rgb(138, 206, 0);
+      }
+
+      .form-container {
+        max-width: 400px;
+        margin: 120px auto;
+        background-color: #0e0e0e;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 0 20px rgba(138, 206, 0, 0.2);
+      }
+
+      .link {
+        color: rgb(138, 206, 0);
+        cursor: pointer;
+      }
+
+      .link:hover {
+        text-decoration: underline;
+      }
+
+      .logo {
+        font-size: 2rem;
+        font-weight: 600;
+        color: rgb(138, 206, 0);
+        letter-spacing: 4px;
+        text-align: center;
+        margin-bottom: 30px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="form-container">
+      <div class="logo">PRAMIRA</div>
+
+      <!-- 🔹 Sign In Form -->
+      <div id="signin-form">
+        <h2 class="text-2xl font-light mb-6 text-center">Sign In</h2>
+        <input
+          type="email"
+          id="signin-email"
+          placeholder="Email"
+          class="mb-4"
+        />
+        <input
+          type="password"
+          id="signin-password"
+          placeholder="Password"
+          class="mb-6"
+        />
+
+        <button class="btn-primary" onclick="signIn()">Sign In</button>
+
+        <p class="text-center text-gray-400 mt-6">
+          Don't have an account?
+          <span class="link" onclick="toggleForms('signup')">Create one</span>
+        </p>
+      </div>
+
+      <!-- 🔹 Sign Up Form -->
+      <div id="signup-form" class="hidden">
+        <h2 class="text-2xl font-light mb-6 text-center">Create Account</h2>
+        <input
+          type="text"
+          id="signup-name"
+          placeholder="Full Name"
+          class="mb-4"
+        />
+        <input
+          type="email"
+          id="signup-email"
+          placeholder="Email"
+          class="mb-4"
+        />
+        <input
+          type="password"
+          id="signup-password"
+          placeholder="Password"
+          class="mb-4"
+        />
+        <input
+          type="password"
+          id="signup-confirm"
+          placeholder="Confirm Password"
+          class="mb-6"
+        />
+
+        <button class="btn-primary" onclick="signUp()">Create Account</button>
+
+        <p class="text-center text-gray-400 mt-6">
+          Already have an account?
+          <span class="link" onclick="toggleForms('signin')">Sign In</span>
+        </p>
+      </div>
+    </div>
+
+    <script>
+      feather.replace();
+
+      function toggleForms(type) {
+        document
+          .getElementById("signin-form")
+          .classList.toggle("hidden", type === "signup");
+        document
+          .getElementById("signup-form")
+          .classList.toggle("hidden", type === "signin");
+      }
+
+      // ✅ Sign Up (store user data)
+      function signUp() {
+        const name = document.getElementById("signup-name").value.trim();
+        const email = document.getElementById("signup-email").value.trim();
+        const password = document.getElementById("signup-password").value;
+        const confirm = document.getElementById("signup-confirm").value;
+
+        if (!name || !email || !password || !confirm) {
+          alert("Please fill out all fields.");
+          return;
+        }
+        if (password !== confirm) {
+          alert("Passwords do not match!");
+          return;
+        }
+
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+
+        if (users.some((u) => u.email === email)) {
+          alert("An account with this email already exists!");
+          return;
+        }
+
+        users.push({ name, email, password });
+        localStorage.setItem("users", JSON.stringify(users));
+        alert("✅ Account created successfully! Please sign in.");
+
+        toggleForms("signin");
+      }
+
+      // ✅ Sign In (check user)
+      function signIn() {
+        const email = document.getElementById("signin-email").value.trim();
+        const password = document.getElementById("signin-password").value;
+
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+        const user = users.find(
+          (u) => u.email === email && u.password === password
+        );
+
+        if (!user) {
+          alert("❌ Invalid email or password!");
+          return;
+        }
+
+        localStorage.setItem("loggedInUser", JSON.stringify(user));
+        alert(`👋 Welcome back, ${user.name}!`);
+        window.location.href = "home.html"; // redirect after login
+      }
+    </script>
+  </body>
+</html>

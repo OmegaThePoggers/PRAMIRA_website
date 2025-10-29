@@ -1,0 +1,53 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap");
+body {
+  font-family: "Inter", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: black;
+  color: white;
+}
+.category-tile {
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.category-tile:hover {
+  transform: scale(1.05);
+}
+
+.product-card {
+  transition: transform 0.3s ease;
+  background-color: #c19290;
+}
+
+.product-card .p-4 {
+  background-color: #c19290;
+}
+.product-card h3 {
+  color: black;
+}
+
+.product-card .text-gray-700 {
+  color: black;
+}
+.product-card:hover {
+  transform: scale(1.03);
+}
+
+a,
+button {
+  transition: all 0.3s ease;
+}
+
+input,
+select,
+textarea {
+  transition: border-color 0.3s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #86b42b;
+}
